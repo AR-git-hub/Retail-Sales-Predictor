@@ -1,0 +1,91 @@
+Loading data...
+Loaded: (485082, 25)
+Building features...
+Features done.
+
+=== MODEL B: quantile — extended alpha search (folds A+B) ===
+  Fold A, alpha=0.3 fitting...
+  Fold A, alpha=0.3: MAPE=4.0607%
+  Fold A, alpha=0.4 fitting...
+  Fold A, alpha=0.4: MAPE=3.9035%
+  Fold A, alpha=0.5 fitting...
+  Fold A, alpha=0.5: MAPE=3.9115%
+  Fold A, alpha=0.55 fitting...
+  Fold A, alpha=0.55: MAPE=4.0014%
+  Fold A, alpha=0.6 fitting...
+  Fold A, alpha=0.6: MAPE=4.1271%
+  Fold A, alpha=0.65 fitting...
+  Fold A, alpha=0.65: MAPE=4.3301%
+  Fold A, alpha=0.7 fitting...
+  Fold A, alpha=0.7: MAPE=4.5904%
+  Fold B, alpha=0.3 fitting...
+  Fold B, alpha=0.3: MAPE=4.9928%
+  Fold B, alpha=0.4 fitting...
+  Fold B, alpha=0.4: MAPE=4.5227%
+  Fold B, alpha=0.5 fitting...
+  Fold B, alpha=0.5: MAPE=4.2227%
+  Fold B, alpha=0.55 fitting...
+  Fold B, alpha=0.55: MAPE=4.1430%
+  Fold B, alpha=0.6 fitting...
+  Fold B, alpha=0.6: MAPE=4.0989%
+  Fold B, alpha=0.65 fitting...
+  Fold B, alpha=0.65: MAPE=4.0755%
+  Fold B, alpha=0.7 fitting...
+  Fold B, alpha=0.7: MAPE=4.1159%
+
+  Alpha mean MAPEs (A+B):
+    alpha=0.3: 4.5267%
+    alpha=0.4: 4.2131%
+    alpha=0.5: 4.0671%
+    alpha=0.55: 4.0722%
+    alpha=0.6: 4.1130%
+    alpha=0.65: 4.2028%
+    alpha=0.7: 4.3532%
+  Best alpha: 0.5
+
+=== MODEL B (alpha=0.5) all folds ===
+  Fitting fold A...
+  Fold A: MAPE=3.9115%
+  Fitting fold B...
+  Fold B: MAPE=4.2227%
+  Fitting fold C...
+  Fold C: MAPE=6.3015%
+
+=== MODEL C: L2 — extended c search (folds A+B) ===
+  Fitting fold A for c-search...
+  Fold A raw L2 MAPE=3.8776%
+  Fitting fold B for c-search...
+  Fold B raw L2 MAPE=4.3525%
+  c=0.95: mean MAPE (A+B)=6.5267%
+  c=1.0: mean MAPE (A+B)=4.1150%
+  c=1.02: mean MAPE (A+B)=4.2806%
+  c=1.04: mean MAPE (A+B)=5.1147%
+  c=1.06: mean MAPE (A+B)=6.4430%
+  c=1.08: mean MAPE (A+B)=8.0790%
+  c=1.1: mean MAPE (A+B)=9.8835%
+
+  Best c: 1.0
+
+=== MODEL C (c=1.0) all folds ===
+  Fitting fold A...
+  Fold A: MAPE=3.8776%
+  Fitting fold B...
+  Fold B: MAPE=4.3525%
+  Fitting fold C...
+  Fold C: MAPE=6.2564%
+
+=== PART 2: per-store APE distribution (c=1.00) ===
+
+Fold          min       p10       p25       p50       p75       p90       p95       p99       max
+Fold A    0.0005    0.5203    1.3356    2.8299    5.1068    7.9378   10.2699   18.0923  402.2333
+Fold B    0.0003    0.5922    1.4993    3.1749    5.4840    8.1984   10.4674   21.1470  471.5724
+Fold C    0.0003    1.0489    2.4906    4.7457    7.3217   10.3467   13.1270   33.6942  378.8038
+
+
+=== FINAL TABLE (Part 1) ===
+Model           Fold A    Fold B    Fold C      Mean       Std
+Model B         3.9115    4.2227    6.3015    4.8119    1.0609
+Model C         3.8776    4.3525    6.2564    4.8288    1.0279
+
+Model B best alpha : 0.5
+Model C best c     : 1.0
