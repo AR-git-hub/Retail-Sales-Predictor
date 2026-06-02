@@ -1,0 +1,231 @@
+=== CELL ===
+34 [code] ---
+mean_growth = df_train["rto_growth"].mean()
+mean_growth
+
+[OUTPUT] 0.05559029823060929
+
+
+
+=== CELL ===
+37 [code] ---
+# считаем прогноз на 8-й месяц
+rto_month_7["rto_pred_baseline"] = rto_month_7["РТО"] * (1 + mean_growth)
+
+rto_month_7[['new_id', 'Месяц', 'РТО', 'rto_growth', 'rto_pred_baseline']].head()
+
+[OUTPUT]     new_id  Месяц          РТО  rto_growth  rto_pred_baseline
+6        0      7  27292985.79    0.043761       2.881021e+07
+16       1      7  19449307.26   -0.209160       2.053050e+07
+26       2      7  40575848.22    0.005351       4.283147e+07
+36       3      7  59435829.60    0.019141       6.273989e+07
+46       4      7  37294028.76   -0.056961       3.936721e+07
+
+
+
+=== CELL ===
+40 [code] ---
+from sklearn.metrics import mean_absolute_percentage_error
+
+# реальные значения за 8-й месяц
+df_test = df[df["Месяц"] == 8][["new_id", "РТО"]].copy()
+
+# соединяем с прогнозом
+df_eval = df_test.merge(rto_month_7[["new_id", "rto_pred_baseline"]], on="new_id")
+
+# вычисляем MAPE
+mape_baseline = mean_absolute_percentage_error(df_eval["РТО"], df_eval["rto_pred_baseline"]) * 100
+print(f"Наш прогноз отклоняется от фактических данных на {round(mape_baseline,4)} %") 
+
+[OUTPUT] Наш прогноз отклоняется от фактических данных на 9.7062 %
+
+
+
+
+=== CELL ===
+58 [code] ---
+# целевая переменная
+target = "РТО"
+
+# категориальные признаки
+categorical_features = [
+    "Дата открытия, категориальный",
+    "Торговая площадь, категориальный",
+    "Регион",
+]
+
+# числовые признаки
+numeric_features = [
+    "Месяц",
+    "rto_lag_1",
+    "rto_lag_2",
+    "rto_mean_3",
+    'Численность населения', 'Количество домохозяйств',
+    'Трафик пеший, в час', 'Трафик авто, в час',
+    'Маркетплейсы, доставки, постаматы (100 м)',
+    'Медицинские уч. и аптеки (300 м)', 'Школы (300 м)',
+    'Остановки (300 м)', 'Продуктовые магазины (500 м)',
+    'Пятерочки (500 м)', 'Количество касс', 'Флаг алкогольной лицензии'
+]
+
+
+
+
+=== CELL ===
+60 [code] ---
+from sklearn.preprocessing import OneHotEncoder
+
+# создаём кодировщик
+ohe = OneHotEncoder(
+    drop="first",
+    sparse_output=False,
+    handle_unknown="ignore"
+)
+
+# обучаем кодировщик на train
+ohe.fit(train_data[categorical_features])
+
+# кодируем категориальные признаки
+X_train_cat = ohe.transform(train_data[categorical_features])
+X_test_cat = ohe.transform(test_data[categorical_features])
+
+
+
+
+=== CELL ===
+62 [code] ---
+# числовые признаки
+X_train_num = train_data[numeric_features].values
+X_test_num = test_data[numeric_features].values
+
+# итоговые матрицы признаков
+X_train = np.hstack([X_train_num, X_train_cat])
+X_test = np.hstack([X_test_num, X_test_cat])
+
+# целевая переменная
+y_train = train_data[target].values
+y_test = test_data[target].values
+
+
+
+
+=== CELL ===
+65 [markdown] ---
+Создаём объект модели линейной регрессии и обучаем его на тренировочной выборке (X_train, y_train).
+В процессе обучения модель подбирает коэффициенты при признаках, минимизируя ошибку прогноза на обучающих данных
+
+
+
+
+=== CELL ===
+66 [code] ---
+# обучаем модель
+lr_model = LinearRegression()
+lr_model.fit(X_train, y_train)
+
+[OUTPUT] LinearRegression()
+
+
+
+=== CELL ===
+67 [markdown] ---
+Используем обученную модель для предсказания значений целевой переменной (РТО) для объектов из тестовой выборки X_test.
+
+
+
+
+=== CELL ===
+68 [code] ---
+# прогноз на 8-й месяц
+y_pred_lr = lr_model.predict(X_test)
+
+# MAPE
+mape_lr = mean_absolute_percentage_error(y_test, y_pred_lr) * 100
+print(f"Наш прогноз отклоняется от фактических данных на {round(mape_lr,4)} %")
+
+[OUTPUT] Наш прогноз отклоняется от фактических данных на 9.7163 %
+
+
+
+
+=== CELL ===
+71 [code] ---
+from sklearn.preprocessing import OrdinalEncoder
+
+# кодируем категориальные признаки
+oe = OrdinalEncoder(handle_unknown='use_encoded_value', unknown_value=np.nan)
+oe.fit(train_data[categorical_features])
+
+X_train_cat = oe.transform(train_data[categorical_features])
+X_test_cat = oe.transform(test_data[categorical_features])
+
+# числовые признаки берём такими, какие есть
+X_train_num = train_data[numeric_features].values
+X_test_num = test_data[numeric_features].values
+
+X_train = np.hstack([X_train_num, X_train_cat])
+X_test = np.hstack([X_test_num, X_test_cat])
+
+
+
+
+=== CELL ===
+73 [code] ---
+from sklearn.ensemble import RandomForestRegressor
+
+
+
+
+=== CELL ===
+74 [code] ---
+# создаём модель случайного леса
+rf_model = RandomForestRegressor(
+    n_estimators=1000,
+    max_depth=5,
+    random_state=41,
+    n_jobs=-1
+)
+
+# обучаем модель
+rf_model.fit(X_train, y_train)
+
+[OUTPUT] RandomForestRegressor(max_depth=5, n_estimators=1000, n_jobs=-1,
+                      random_state=41)
+
+
+
+=== CELL ===
+76 [code] ---
+# прогноз на 8-й месяц
+y_pred_rf = rf_model.predict(X_test)
+
+# MAPE
+mape_rf = mean_absolute_percentage_error(y_test, y_pred_rf) * 100
+print(f"Наш прогноз отклоняется от фактических данных на {round(mape_rf, 4)} %")
+
+[OUTPUT] Наш прогноз отклоняется от фактических данных на 7.5126 %
+
+
+
+
+=== CELL ===
+79 [code] ---
+mean_rto_by_month = df.groupby("Месяц")["РТО"].mean()
+
+plt.figure(figsize=(8, 4))
+plt.plot(mean_rto_by_month.index, mean_rto_by_month.values, '*-')
+oct_value = mean_rto_by_month.values[-2]
+plt.plot([7, 8], [oct_value, df_eval['rto_pred_baseline'].mean()], 'r*--')
+plt.plot([7, 8], [oct_value, y_pred_lr.mean()], 'b*--')
+plt.plot([7, 8], [oct_value, y_pred_rf.mean()], 'g*--')
+plt.legend(['Истинные значения', 'Прошлый месяц * коэф.', 'Линейная регрессия', 'Случайный лес'])
+plt.xticks(mean_rto_by_month.index, labels=['Янв.', 'Фев.', 'Март', 'Апр.', 'Май', 'Июнь', 'Июль', 'Август'])
+plt.xlabel("Месяц")
+plt.ylabel("Средний РТО")
+plt.title("Средний РТО по месяцам")
+plt.show()
+
+[OUTPUT] <Figure size 800x400 with 1 Axes>
+
+
+

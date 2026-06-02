@@ -1,0 +1,69 @@
+Loading data...
+Loaded: (485082, 25)
+Building base features...
+Features done.
+
+============================================================
+=== Config0 (control) ===
+  Fold A: train_rows=317,169  fitting...
+  Fold A: MAPE=3.8776%
+  Fold B: train_rows=335,826  fitting...
+  Fold B: MAPE=4.3525%
+  Fold C: train_rows=354,483  fitting...
+  Fold C: MAPE=6.2564%
+  Mean=4.8288%  Std=1.0279%  row_loss_vs_cfg0=baseline
+
+============================================================
+=== Config1 (+lag_12) ===
+  Fold A: train_rows=205,227  fitting...
+  Fold A: MAPE=12.5653%
+  Fold B: train_rows=223,884  fitting...
+  Fold B: MAPE=4.3359%
+  Fold C: train_rows=242,541  fitting...
+  Fold C: MAPE=7.2316%
+  Mean=8.0443%  Std=3.4084%  row_loss_vs_cfg0={'A': 111942, 'B': 111942, 'C': 111942}
+
+============================================================
+=== Config2 (+lag_12+ratios) ===
+  Fold A: train_rows=186,570  fitting...
+  Fold A: MAPE=9.8901%
+  Fold B: train_rows=205,227  fitting...
+  Fold B: MAPE=9.8734%
+  Fold C: train_rows=223,884  fitting...
+  Fold C: MAPE=7.9679%
+  Mean=9.2438%  Std=0.9022%  row_loss_vs_cfg0={'A': 130599, 'B': 130599, 'C': 130599}
+
+============================================================
+=== Config3 (+sin/cos) ===
+  Fold A: train_rows=317,169  fitting...
+  Fold A: MAPE=3.9024%
+  Fold B: train_rows=335,826  fitting...
+  Fold B: MAPE=4.3330%
+  Fold C: train_rows=354,483  fitting...
+  Fold C: MAPE=6.2878%
+  Mean=4.8411%  Std=1.0380%  row_loss_vs_cfg0={'A': 0, 'B': 0, 'C': 0}
+
+============================================================
+=== Config4 (all) ===
+  Fold A: train_rows=186,570  fitting...
+  Fold A: MAPE=9.6029%
+  Fold B: train_rows=205,227  fitting...
+  Fold B: MAPE=9.9004%
+  Fold C: train_rows=223,884  fitting...
+  Fold C: MAPE=8.0030%
+  Mean=9.1687%  Std=0.8332%  row_loss_vs_cfg0={'A': 130599, 'B': 130599, 'C': 130599}
+
+
+=== SUMMARY TABLE ===
+Config                            FoldA    FoldB    FoldC     Mean      Std    TrainA    TrainB    TrainC
+Config0 (control)                3.8776   4.3525   6.2564   4.8288   1.0279   317,169   335,826   354,483
+Config1 (+lag_12)               12.5653   4.3359   7.2316   8.0443   3.4084   205,227   223,884   242,541
+Config2 (+lag_12+ratios)         9.8901   9.8734   7.9679   9.2438   0.9022   186,570   205,227   223,884
+Config3 (+sin/cos)               3.9024   4.3330   6.2878   4.8411   1.0380   317,169   335,826   354,483
+Config4 (all)                    9.6029   9.9004   8.0030   9.1687   0.8332   186,570   205,227   223,884
+
+Row loss vs Config0:
+  Config1 (+lag_12): {'A': 111942, 'B': 111942, 'C': 111942}
+  Config2 (+lag_12+ratios): {'A': 130599, 'B': 130599, 'C': 130599}
+  Config3 (+sin/cos): {'A': 0, 'B': 0, 'C': 0}
+  Config4 (all): {'A': 130599, 'B': 130599, 'C': 130599}

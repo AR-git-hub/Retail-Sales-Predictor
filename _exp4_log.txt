@@ -1,0 +1,79 @@
+Loading data...
+Loaded: (485082, 25)
+Building features...
+Features done.
+
+=== FOLD DIAGNOSTICS ===
+Fold S: train_rows=261,198  target_rows=18,657  unique_target_new_id=18,657
+Fold A: train_rows=429,111  target_rows=18,657  unique_target_new_id=18,657
+Fold B: train_rows=447,768  target_rows=18,657  unique_target_new_id=18,657
+Fold C: train_rows=466,425  target_rows=18,657  unique_target_new_id=18,657
+
+============================================================
+=== Config0 (base) ===
+  Fold S: train_rows=261,198  fitting...
+  Fold S: MAPE=4.2065%
+  Fold A: train_rows=429,111  fitting...
+  Fold A: MAPE=3.9116%
+  Fold B: train_rows=447,768  fitting...
+  Fold B: MAPE=4.7573%
+  Fold C: train_rows=466,425  fitting...
+  Fold C: MAPE=5.8475%
+  Mean=4.6807%  Std=0.7389%
+
+============================================================
+=== Config1 (+lag_12) ===
+  Fold S: train_rows=261,198  fitting...
+  Fold S: MAPE=4.4215%
+  Fold A: train_rows=429,111  fitting...
+  Fold A: MAPE=3.9542%
+  Fold B: train_rows=447,768  fitting...
+  Fold B: MAPE=4.6717%
+  Fold C: train_rows=466,425  fitting...
+  Fold C: MAPE=6.2951%
+  Mean=4.8356%  Std=0.8811%
+
+============================================================
+=== Config2 (+lag12+ratios) ===
+  Fold S: train_rows=261,198  fitting...
+  Fold S: MAPE=4.1963%
+  Fold A: train_rows=429,111  fitting...
+  Fold A: MAPE=3.8662%
+  Fold B: train_rows=447,768  fitting...
+  Fold B: MAPE=4.4156%
+  Fold C: train_rows=466,425  fitting...
+  Fold C: MAPE=6.3371%
+  Mean=4.7038%  Std=0.9631%
+
+============================================================
+=== Config3 (+sin/cos) ===
+  Fold S: train_rows=261,198  fitting...
+  Fold S: MAPE=4.2280%
+  Fold A: train_rows=429,111  fitting...
+  Fold A: MAPE=3.8759%
+  Fold B: train_rows=447,768  fitting...
+  Fold B: MAPE=4.7627%
+  Fold C: train_rows=466,425  fitting...
+  Fold C: MAPE=5.8779%
+  Mean=4.6861%  Std=0.7571%
+
+============================================================
+=== Config4 (all) ===
+  Fold S: train_rows=261,198  fitting...
+  Fold S: MAPE=4.6860%
+  Fold A: train_rows=429,111  fitting...
+  Fold A: MAPE=3.8374%
+  Fold B: train_rows=447,768  fitting...
+  Fold B: MAPE=4.2633%
+  Fold C: train_rows=466,425  fitting...
+  Fold C: MAPE=6.1809%
+  Mean=4.7419%  Std=0.8833%
+
+
+=== SUMMARY TABLE ===
+Config                          FoldS    FoldA    FoldB    FoldC     Mean      Std      TrS       TrA       TrB       TrC
+Config0 (base)                 4.2065   3.9116   4.7573   5.8475   4.6807   0.7389  261,198   429,111   447,768   466,425
+Config1 (+lag_12)              4.4215   3.9542   4.6717   6.2951   4.8356   0.8811  261,198   429,111   447,768   466,425
+Config2 (+lag12+ratios)        4.1963   3.8662   4.4156   6.3371   4.7038   0.9631  261,198   429,111   447,768   466,425
+Config3 (+sin/cos)             4.2280   3.8759   4.7627   5.8779   4.6861   0.7571  261,198   429,111   447,768   466,425
+Config4 (all)                  4.6860   3.8374   4.2633   6.1809   4.7419   0.8833  261,198   429,111   447,768   466,425

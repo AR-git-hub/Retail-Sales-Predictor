@@ -1,0 +1,105 @@
+Loading data...
+Loaded: (485082, 25)
+Building features...
+Features done.
+
+=== Fitting folds ===
+
+Fold S: train=261,198, target=18,657
+
+Fold C: train=466,425, target=18,657
+
+============================================================
+=== FOLD S DIAGNOSTICS ===
+Total stores: 18657, tail (1%): 187
+APE p99 threshold: 0.2617
+Tail size: 187, Rest size: 18470
+
+-- open_date_cat --
+  Новый: tail=0.0695, rest=0.2357
+  Открыт давно: tail=0.0909, rest=0.0486
+  Средний по возрасту: tail=0.8396, rest=0.7156
+
+-- area_cat --
+  Большой: tail=0.2567, rest=0.2074
+  Маленький: tail=0.0856, rest=0.2087
+  Очень большой: tail=0.0321, rest=0.0259
+  Средний: tail=0.6257, rest=0.5579
+
+-- rto (target month) --
+  tail: p25=47922141.05, median=60548541.54, p75=97704887.30
+  rest: p25=60301142.41, median=79576547.75, p75=111552765.25
+
+-- lag_1 --
+  tail: p25=56229900.02, median=75028676.24, p75=102375876.19
+  rest: p25=54127921.85, median=71233417.88, p75=100162422.45
+
+-- volatility (std/mean rto over train) --
+  tail: p25=0.0830, median=0.1128, p75=0.1501
+  rest: p25=0.0812, median=0.1011, p75=0.1323
+
+-- population --
+  tail: p25=19568, median=118155, p75=1090236
+  rest: p25=17879, median=130196, p75=735171
+
+-- cashiers --
+  tail: p25=7.0, median=9.0, p75=10.0
+  rest: p25=6.0, median=7.0, p75=9.0
+
+-- bias in tail --
+  pred < actual (underpredict): n=51, share=0.2727
+  pred >= actual (overpredict): n=136,  share=0.7273
+
+============================================================
+=== FOLD C DIAGNOSTICS ===
+Total stores: 18657, tail (1%): 187
+APE p99 threshold: 0.3254
+Tail size: 187, Rest size: 18470
+
+-- open_date_cat --
+  Новый: tail=0.0428, rest=0.2360
+  Открыт давно: tail=0.0963, rest=0.0486
+  Средний по возрасту: tail=0.8610, rest=0.7154
+
+-- area_cat --
+  Большой: tail=0.2674, rest=0.2073
+  Маленький: tail=0.1604, rest=0.2080
+  Очень большой: tail=0.0107, rest=0.0262
+  Средний: tail=0.5615, rest=0.5586
+
+-- rto (target month) --
+  tail: p25=36297016.09, median=49573141.27, p75=69936299.58
+  rest: p25=58923697.94, median=78128048.75, p75=109132082.91
+
+-- lag_1 --
+  tail: p25=68369194.39, median=84601253.23, p75=117422776.31
+  rest: p25=60812009.44, median=80248748.47, p75=111395141.06
+
+-- volatility (std/mean rto over train) --
+  tail: p25=0.1020, median=0.1239, p75=0.1665
+  rest: p25=0.1012, median=0.1280, p75=0.1649
+
+-- population --
+  tail: p25=11602, median=79580, p75=1146650
+  rest: p25=17952, median=130478, p75=728249
+
+-- cashiers --
+  tail: p25=7.0, median=10.0, p75=12.0
+  rest: p25=6.0, median=7.0, p75=9.0
+
+-- bias in tail --
+  pred < actual (underpredict): n=3, share=0.0160
+  pred >= actual (overpredict): n=184,  share=0.9840
+
+============================================================
+=== CHRONIC TAIL (in both folds S and C) ===
+Tail S: 187, Tail C: 187, Intersection: 1
+DONE
+Traceback (most recent call last):
+  File "C:\Users\Aleksandr Riabkov\Desktop\Retail-Sales-Predictor\run_diagnostic.py", line 248, in <module>
+    log("DONE")
+    ~~~^^^^^^^^
+  File "C:\Users\Aleksandr Riabkov\Desktop\Retail-Sales-Predictor\run_diagnostic.py", line 10, in log
+    LOG.write(msg + '\n')
+    ~~~~~~~~~^^^^^^^^^^^^
+ValueError: I/O operation on closed file.

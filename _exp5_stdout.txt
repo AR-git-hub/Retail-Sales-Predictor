@@ -1,0 +1,149 @@
+Loading data...
+Loaded: (485082, 25)
+Building features...
+Features done.
+
+============================================================
+=== PART 1: quantile alpha grid ===
+
+-- alpha=0.42 --
+  Fold S: fitting...
+  Fold S: MAPE_overall=4.6914%, MAPE_tail=61.6044%
+  Fold A: fitting...
+  Fold A: MAPE_overall=3.9553%, MAPE_tail=32.9191%
+  Fold B: fitting...
+  Fold B: MAPE_overall=4.7113%, MAPE_tail=52.4873%
+  Fold C: fitting...
+  Fold C: MAPE_overall=5.6783%, MAPE_tail=93.5109%
+
+-- alpha=0.44 --
+  Fold S: fitting...
+  Fold S: MAPE_overall=4.4606%, MAPE_tail=61.8997%
+  Fold A: fitting...
+  Fold A: MAPE_overall=3.9453%, MAPE_tail=32.9124%
+  Fold B: fitting...
+  Fold B: MAPE_overall=4.6596%, MAPE_tail=52.3012%
+  Fold C: fitting...
+  Fold C: MAPE_overall=5.7956%, MAPE_tail=93.8758%
+
+-- alpha=0.46 --
+  Fold S: fitting...
+  Fold S: MAPE_overall=4.5280%, MAPE_tail=60.9731%
+  Fold A: fitting...
+  Fold A: MAPE_overall=3.9341%, MAPE_tail=33.5429%
+  Fold B: fitting...
+  Fold B: MAPE_overall=4.5478%, MAPE_tail=52.7494%
+  Fold C: fitting...
+  Fold C: MAPE_overall=5.9028%, MAPE_tail=94.5920%
+
+-- alpha=0.48 --
+  Fold S: fitting...
+  Fold S: MAPE_overall=4.5526%, MAPE_tail=60.7045%
+  Fold A: fitting...
+  Fold A: MAPE_overall=3.9416%, MAPE_tail=33.5132%
+  Fold B: fitting...
+  Fold B: MAPE_overall=4.5348%, MAPE_tail=53.4969%
+  Fold C: fitting...
+  Fold C: MAPE_overall=6.0409%, MAPE_tail=94.6857%
+
+-- alpha=0.5 --
+  Fold S: fitting...
+  Fold S: MAPE_overall=4.4632%, MAPE_tail=61.1196%
+  Fold A: fitting...
+  Fold A: MAPE_overall=3.9650%, MAPE_tail=34.2871%
+  Fold B: fitting...
+  Fold B: MAPE_overall=4.4551%, MAPE_tail=53.1883%
+  Fold C: fitting...
+  Fold C: MAPE_overall=6.1445%, MAPE_tail=95.2170%
+
+=== PART 1 SUMMARY TABLE ===
+alpha    fold     MAPE_overall    MAPE_tail
+0.42     S              4.6914      61.6044
+0.42     A              3.9553      32.9191
+0.42     B              4.7113      52.4873
+0.42     C              5.6783      93.5109
+0.44     S              4.4606      61.8997
+0.44     A              3.9453      32.9124
+0.44     B              4.6596      52.3012
+0.44     C              5.7956      93.8758
+0.46     S              4.5280      60.9731
+0.46     A              3.9341      33.5429
+0.46     B              4.5478      52.7494
+0.46     C              5.9028      94.5920
+0.48     S              4.5526      60.7045
+0.48     A              3.9416      33.5132
+0.48     B              4.5348      53.4969
+0.48     C              6.0409      94.6857
+0.5      S              4.4632      61.1196
+0.5      A              3.9650      34.2871
+0.5      B              4.4551      53.1883
+0.5      C              6.1445      95.2170
+
+============================================================
+=== PART 2: L2 + asymmetric shrinkage ===
+
+Fold S: fitting L2...
+  Fold S raw L2: MAPE_overall=4.2065%
+
+Fold A: fitting L2...
+  Fold A raw L2: MAPE_overall=3.9116%
+
+Fold B: fitting L2...
+  Fold B raw L2: MAPE_overall=4.7573%
+
+Fold C: fitting L2...
+  Fold C raw L2: MAPE_overall=5.8475%
+
+=== Part 2: applying k grid ===
+
+-- k=1.0 --
+  Fold S: MAPE_overall=4.2065%, MAPE_tail=61.3186%
+  Fold A: MAPE_overall=3.9116%, MAPE_tail=33.2195%
+  Fold B: MAPE_overall=4.7573%, MAPE_tail=52.7663%
+  Fold C: MAPE_overall=5.8475%, MAPE_tail=94.8065%
+
+-- k=0.9 --
+  Fold S: MAPE_overall=4.3974%, MAPE_tail=60.5920%
+  Fold A: MAPE_overall=4.0414%, MAPE_tail=32.2749%
+  Fold B: MAPE_overall=4.7591%, MAPE_tail=52.7798%
+  Fold C: MAPE_overall=5.7392%, MAPE_tail=93.9635%
+
+-- k=0.8 --
+  Fold S: MAPE_overall=4.7504%, MAPE_tail=59.9878%
+  Fold A: MAPE_overall=4.5418%, MAPE_tail=31.7596%
+  Fold B: MAPE_overall=4.7610%, MAPE_tail=52.8111%
+  Fold C: MAPE_overall=5.6410%, MAPE_tail=93.2314%
+
+-- k=0.7 --
+  Fold S: MAPE_overall=5.2464%, MAPE_tail=59.6190%
+  Fold A: MAPE_overall=5.3547%, MAPE_tail=31.7387%
+  Fold B: MAPE_overall=4.7630%, MAPE_tail=52.8720%
+  Fold C: MAPE_overall=5.5534%, MAPE_tail=92.5777%
+
+=== PART 2 SUMMARY TABLE ===
+k      fold     MAPE_overall    MAPE_tail
+1.0    S              4.2065      61.3186
+1.0    A              3.9116      33.2195
+1.0    B              4.7573      52.7663
+1.0    C              5.8475      94.8065
+0.9    S              4.3974      60.5920
+0.9    A              4.0414      32.2749
+0.9    B              4.7591      52.7798
+0.9    C              5.7392      93.9635
+0.8    S              4.7504      59.9878
+0.8    A              4.5418      31.7596
+0.8    B              4.7610      52.8111
+0.8    C              5.6410      93.2314
+0.7    S              5.2464      59.6190
+0.7    A              5.3547      31.7387
+0.7    B              4.7630      52.8720
+0.7    C              5.5534      92.5777
+DONE
+Traceback (most recent call last):
+  File "C:\Users\Aleksandr Riabkov\Desktop\Retail-Sales-Predictor\run_experiment5.py", line 200, in <module>
+    log("DONE")
+    ~~~^^^^^^^^
+  File "C:\Users\Aleksandr Riabkov\Desktop\Retail-Sales-Predictor\run_experiment5.py", line 10, in log
+    LOG.write(msg + '\n')
+    ~~~~~~~~~^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
