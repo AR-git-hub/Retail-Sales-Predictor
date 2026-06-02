@@ -1,0 +1,46 @@
+Scheme        Fold       MAPE  vs_baseline
+---------------------------------------------
+equal            S     4.2065%     +0.0000%
+equal            B     4.7573%     -0.0000%
+equal            C     5.8475%     +0.0000%
+equal         MEAN     4.9371%             
+equal          STD     0.6819%             
+
+linear           S     4.4249%     +0.2184%
+linear           B     4.3897%     -0.3676%
+linear           C     6.1202%     +0.2727%
+linear        MEAN     4.9783%             
+linear         STD     0.8076%             
+
+exp_soft         S     4.1962%     -0.0103%
+exp_soft         B     4.7670%     +0.0097%
+exp_soft         C     5.8967%     +0.0492%
+exp_soft      MEAN     4.9533%             
+exp_soft       STD     0.7066%             
+
+last12           S     4.5744%     +0.3679%
+last12           B     4.3057%     -0.4516%
+last12           C     6.2089%     +0.3614%
+last12        MEAN     5.0297%             
+last12         STD     0.8410%             
+
+
+=== SUMMARY TABLE ===
+Scheme                S          B          C       Mean        Std
+equal            4.2065     4.7573     5.8475     4.9371     0.6819
+linear           4.4249     4.3897     6.1202     4.9783     0.8076
+exp_soft         4.1962     4.7670     5.8967     4.9533     0.7066
+last12           4.5744     4.3057     6.2089     5.0297     0.8410
+BASELINE         4.2065     4.7573     5.8475     4.9371
+
+=== CRITERION CHECK ===
+Criterion: improves fold C AND does not worsen fold S by more than 0.1%
+linear      : C=6.1202% (base 5.8475%, NOT improved)  S=4.4249% (base 4.2065%, TOO WORSE)  --> FAIL
+exp_soft    : C=5.8967% (base 5.8475%, NOT improved)  S=4.1962% (base 4.2065%, OK)  --> FAIL
+last12      : C=6.2089% (base 5.8475%, NOT improved)  S=4.5744% (base 4.2065%, TOO WORSE)  --> FAIL
+
+Passing schemes: NONE
+
+No scheme passes criterion — test.csv unchanged.
+
+DONE

@@ -1,0 +1,19 @@
+=== PART 1: HISTORICAL REVERSION BASE RATE ===
+Total crashes (RTO(t) < 0.65*mean_hist, t in 2..25): 1657
+  Of which have t+1 available: 1657
+  No next period: 0
+Reversion (t+1 > 0.80*mean_hist): 803  (48.5%)
+Middle    (0.65-0.80):             236  (14.2%)
+Persist   (t+1 < 0.65*mean_hist):  618  (37.3%)
+
+Crash severity ratio_t in [0.50-0.65]: n=1088, revert%=44.8, persist%=36.2
+Crash severity ratio_t in [<0.50]: n=569, revert%=55.5, persist%=39.4
+Crash severity ratio_t in [<0.30]: n=95, revert%=51.6, persist%=37.9
+
+=== PART 2: PRIOR CRASHES AMONG THE 68 OUTLIER STORES ===
+Stores with >= 1 prior crash in history: 1 / 68
+Stores with 0 prior crashes (first time): 67
+Total prior crash events among the 68: 2
+  Reversion (t+1>0.80): 0  (0.0%)
+  Middle    (0.65-0.80): 0   (0.0%)
+  Persist   (t+1<0.65): 2  (100.0%)

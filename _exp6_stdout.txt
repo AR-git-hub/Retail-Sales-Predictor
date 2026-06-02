@@ -1,0 +1,66 @@
+Loading data...
+Loaded: (485082, 25)
+Building features...
+Features done.
+
+============================================================
+=== PART 1: CatBoost ===
+
+Fold S: train=261,198, target=18,657  fitting CatBoost...
+  Fold S: MAPE=8.4984%
+
+Fold A: train=429,111, target=18,657  fitting CatBoost...
+  Fold A: MAPE=4.4206%
+
+Fold B: train=447,768, target=18,657  fitting CatBoost...
+  Fold B: MAPE=6.4798%
+
+Fold C: train=466,425, target=18,657  fitting CatBoost...
+  Fold C: MAPE=5.7083%
+
+CatBoost: mean=6.2768%  std=1.4786%
+
+============================================================
+=== LightGBM config 0 (for ensemble) ===
+
+Fold S: fitting LGB...
+  Fold S: MAPE=4.2065%
+
+Fold A: fitting LGB...
+  Fold A: MAPE=3.9116%
+
+Fold B: fitting LGB...
+  Fold B: MAPE=4.7573%
+
+Fold C: fitting LGB...
+  Fold C: MAPE=5.8475%
+
+LightGBM: mean=4.6807%  std=0.7389%
+
+============================================================
+=== PART 2: Ensemble 50/50 ===
+  Fold S: MAPE=5.6927%
+  Fold A: MAPE=3.9982%
+  Fold B: MAPE=5.4022%
+  Fold C: MAPE=5.6172%
+
+Ensemble: mean=5.1776%  std=0.6892%
+
+============================================================
+=== PART 3: Summary table ===
+
+Model                Fold S   Fold A   Fold B   Fold C     Mean      Std
+LightGBM             4.2065   3.9116   4.7573   5.8475   4.6807   0.7389
+CatBoost             8.4984   4.4206   6.4798   5.7083   6.2768   1.4786
+Ensemble 50/50       5.6927   3.9982   5.4022   5.6172   5.1776   0.6892
+
+Pearson corr (per-store APE, fold S): r=0.7896  p=0.00e+00
+DONE
+Traceback (most recent call last):
+  File "C:\Users\Aleksandr Riabkov\Desktop\Retail-Sales-Predictor\run_experiment6.py", line 207, in <module>
+    log("DONE")
+    ~~~^^^^^^^^
+  File "C:\Users\Aleksandr Riabkov\Desktop\Retail-Sales-Predictor\run_experiment6.py", line 12, in log
+    LOG.write(msg + '\n')
+    ~~~~~~~~~^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
